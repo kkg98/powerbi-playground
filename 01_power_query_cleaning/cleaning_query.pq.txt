@@ -1,0 +1,80 @@
+// ============================================================
+// Investment Transactions - Data Cleaning
+// Source: investment_transactions_dirty.csv
+//
+// Problems solved:
+//   - Mixed date formats in Trade_Date (ISO and dd/MM/yyyy)
+//   - Relative settlement dates encoded as strings (e.g. "3d", "2w")
+//   - Price stored as text with currency suffix and thousand separators
+//   - Fee waiver stored as "-" instead of null
+//   - Inconsistent casing and prefixes in Asset_Class and Region
+//   - Leading/trailing whitespace in Client_Name
+// ============================================================
+
+let
+    Source = Csv.Document(File.Contents("C:\PowerBI\powerbi-playground\01_power_query_cleaning\investment_transactions_dirty.csv"),[Delimiter=",", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+
+    // Type only clean columns at this stage - dirty columns typed after cleaning
+    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{
+        {"Transaction_ID", type text},
+        {"Client_Name", type text},
+        {"Instrument", type text},
+        {"Quantity", Int64.Type},
+        {"Status", type text},
+        {"Currency", type text},
+        {"Notes", type text}
+    }),
+
+    // Remove leading/trailing whitespace from client names
+    #"Trimmed Text" = Table.TransformColumns(#"Changed Type",{{"Client_Name", Text.Trim, type text}}),
+
+    // Normalize Asset_Class: fix mixed casing ("class: equity", "CLASS: EQUITY" etc), remove "Class: " prefix
+    // Order matters: Text.Proper first, then strip prefix - otherwise all three casing variants need separate handling
+    #"Capitalized Each Word" = Table.TransformColumns(#"Trimmed Text",{{"Asset_Class", Text.Proper, type text}}),
+    #"Replaced Value" = Table.ReplaceValue(#"Capitalized Each Word","Class: ","",Replacer.ReplaceText,{"Asset_Class"}),
+    // Text.Proper turns "FX" into "Fx" - fix that back
+    #"Replaced Value1" = Table.ReplaceValue(#"Replaced Value","Fx","FX",Replacer.ReplaceText,{"Asset_Class"}),
+
+    // Remove "Region: " prefix from Region column
+    #"Replaced Value2" = Table.ReplaceValue(#"Replaced Value1","Region: ","",Replacer.ReplaceText,{"Region"}),
+
+    // Fee waiver was stored as "-" - replace with null so it is excluded from aggregations
+    // Replacer.ReplaceValue used for exact whole-cell match (not substring match)
+    #"Replaced Value3" = Table.ReplaceValue(#"Replaced Value2","-",null,Replacer.ReplaceValue,{"Fee"}),
+    #"Changed Type1" = Table.TransformColumnTypes(#"Replaced Value3",{{"Fee", type number}}),
+
+    // Price was stored as text with thousand separators and currency suffix e.g. "1,234.50 USD"
+    // Strip thousand separator first, then split on space to separate number from currency code
+    // Column is duplicated before splitting to preserve currency denomination as a separate column
+    #"Replaced Value4" = Table.ReplaceValue(#"Changed Type1",",","",Replacer.ReplaceText,{"Price"}),
+    #"Duplicated Column" = Table.DuplicateColumn(#"Replaced Value4", "Price", "Price - Copy"),
+    #"Reordered Columns" = Table.ReorderColumns(#"Duplicated Column",{"Transaction_ID", "Trade_Date", "Client_Name", "Asset_Class", "Region", "Instrument", "Quantity", "Price", "Price - Copy", "Fee", "Settlement_Date", "Status", "Currency", "Notes"}),
+    #"Renamed Columns" = Table.RenameColumns(#"Reordered Columns",{{"Price - Copy", "Price_Currency"}}),
+    #"Extracted Text Before Delimiter" = Table.TransformColumns(#"Renamed Columns", {{"Price", each Text.BeforeDelimiter(_, " "), type text}}),
+    #"Extracted Text After Delimiter" = Table.TransformColumns(#"Extracted Text Before Delimiter", {{"Price_Currency", each Text.AfterDelimiter(_, " "), type text}}),
+    #"Changed Type2" = Table.TransformColumnTypes(#"Extracted Text After Delimiter",{{"Price", type number}, {"Price_Currency", type text}}),
+
+    // Trade_Date has two mixed formats: "yyyy-MM-dd" and "dd/MM/yyyy"
+    // en-GB locale handles both correctly for this dataset
+    // Note: if US format (MM/dd/yyyy) were also present, a conditional Text.Contains approach would be needed
+    #"Changed Type with Locale" = Table.TransformColumnTypes(#"Changed Type2", {{"Trade_Date", type date}}, "en-GB"),
+
+    // Settlement_Date was stored as relative duration strings e.g. "3d" (3 days), "2w" (2 weeks)
+    // Split number and unit using character transition - correctly handles multi-digit numbers e.g. "10d" -> "10", "d"
+    #"Split Column by Character Transition" = Table.SplitColumn(#"Changed Type with Locale", "Settlement_Date", Splitter.SplitTextByCharacterTransition({"0".."9"}, (c) => not List.Contains({"0".."9"}, c)), {"Settlement_Date.1", "Settlement_Date.2"}),
+    #"Changed Type3" = Table.TransformColumnTypes(#"Split Column by Character Transition",{{"Settlement_Date.1", Int64.Type}}),
+    // Map unit letters to day multipliers: "d" = 1 day, "w" = 7 days
+    #"Replaced Value5" = Table.ReplaceValue(#"Changed Type3","w","7",Replacer.ReplaceText,{"Settlement_Date.2"}),
+    #"Replaced Value6" = Table.ReplaceValue(#"Replaced Value5","d","1",Replacer.ReplaceText,{"Settlement_Date.2"}),
+    // Typing a bare number as duration makes Power Query interpret it as days
+    #"Changed Type4" = Table.TransformColumnTypes(#"Replaced Value6",{{"Settlement_Date.2", type duration}}),
+    // Multiply number by unit duration to get total duration, then add to Trade_Date
+    #"Added Custom" = Table.AddColumn(#"Changed Type4", "Settlement Duration", each [Settlement_Date.1]*[Settlement_Date.2]),
+    #"Changed Type5" = Table.TransformColumnTypes(#"Added Custom",{{"Settlement Duration", type duration}}),
+    #"Added Custom1" = Table.AddColumn(#"Changed Type5", "Settlement Date", each [Trade_Date]+[Settlement Duration]),
+    // Remove all helper columns used during settlement date calculation
+    #"Removed Columns" = Table.RemoveColumns(#"Added Custom1",{"Settlement_Date.1", "Settlement_Date.2", "Settlement Duration"}),
+    #"Changed Type6" = Table.TransformColumnTypes(#"Removed Columns",{{"Settlement Date", type date}})
+in
+    #"Changed Type6"

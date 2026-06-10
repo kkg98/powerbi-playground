@@ -1,0 +1,31 @@
+Transaction_ID,Trade_Date,Client_Name,Asset_Class,Region,Instrument,Quantity,Price,Fee,Settlement_Date,Status,Currency,Notes
+TXN-001,15/01/2024, Goldman Sarah ,Class: Equity,Region: EMEA,Apple Inc.,150,"1,234.50 USD",12.5,10d,Executed,USD,Priority client
+TXN-002,15/01/2024,Michael Chen,Class: Fixed Income,Region: APAC,US Treasury 10Y,500,98.75 USD,5,2w,Executed,USD,
+TXN-003,16/01/2024,Emma Brandt ,Class: Equity,Region: EMEA,Siemens AG,200,87.30 EUR,8.75,1d,Executed,EUR,
+TXN-004,16/01/2024, Lucas Martin,Class: FX,Region: AMERICAS,EUR/USD,10000,1.0921 USD,2,1d,Executed,USD,
+TXN-005,17/01/2024,Yuki Tanaka,Class: Equity,Region: APAC,Toyota Motor,300,"2,456.00 JPY",15,3d,Executed,JPY,
+TXN-006,17/01/2024,Anna Novak,Class: Fixed Income,Region: EMEA,German Bund 5Y,1000,101.25 EUR,6.5,2w,Executed,EUR,
+TXN-007,18/01/2024, Goldman Sarah ,Class: Equity,Region: EMEA,LVMH,75,789.40 EUR,9,1d,Executed,EUR,Priority client
+TXN-008,18/01/2024,Michael Chen,class: equity,Region: APAC,Samsung Electronics,400,"71,200.00 KRW",20,5d,Executed,KRW,
+TXN-009,19/01/2024,Emma Brandt ,Class: FX,Region: EMEA,GBP/EUR,25000,1.1654 EUR,3.5,1d,Executed,EUR,
+TXN-010,19/01/2024,Lucas Martin,CLASS: FIXED INCOME,Region: AMERICAS,US Corporate Bond,750,99.10 USD,7,2w,Executed,USD,
+TXN-011,22/01/2024,Carlos Rivera,Class: Equity,Region: AMERICAS,Microsoft Corp.,120,"3,789.20 USD",11,3d,Executed,USD,
+TXN-012,22/01/2024,Yuki Tanaka,Class: Fixed Income,Region: APAC,Japan Govt Bond,2000,103.50 JPY,8,2w,Executed,JPY,
+TXN-013,23/01/2024, Anna Novak,Class: Equity,Region: EMEA,Nestle SA,180,98.60 CHF,9.5,3d,Executed,CHF,
+TXN-014,23/01/2024,Carlos Rivera,class: fx,Region: AMERICAS,USD/BRL,50000,4.9732 BRL,4,1d,Executed,BRL,
+TXN-015,23/01/2024,Priya Sharma,Class: Equity,Region: APAC,Infosys Ltd.,600,"1,456.75 INR",13,3d,Executed,INR,
+TXN-016,24/01/2024,Goldman Sarah,Class: Fixed Income,Region: EMEA,French OAT 7Y,800,97.80 EUR,6,2w,Executed,EUR,Priority client
+TXN-017,24/01/2024, Michael Chen,CLASS: EQUITY,Region: APAC,TSMC,250,"2,134.00 TWD",14.5,5d,Executed,TWD,
+TXN-018,24/01/2024,Emma Brandt ,Class: Equity,Region: EMEA,SAP SE,160,145.20 EUR,8,1d,Executed,EUR,
+TXN-019,25/01/2024,Lucas Martin,Class: FX,Region: AMERICAS,USD/MXN,75000,17.2341 MXN,-,1d,Executed,MXN,Fee waived
+TXN-020,25/01/2024,Anna Novak,Class: Equity,Region: EMEA,Roche Holding,90,267.40 CHF,10.5,3d,Executed,CHF,
+TXN-021,25/01/2024,Priya Sharma,class: fixed income,Region: APAC,India Govt Bond,1500,98.25 INR,7.5,2w,Executed,INR,
+TXN-022,26/01/2024,Carlos Rivera,Class: Equity,Region: AMERICAS,Amazon.com,80,"3,456.80 USD",12,3d,Executed,USD,
+TXN-023,26/01/2024, Yuki Tanaka,Class: FX,Region: APAC,JPY/USD,1000000,0.0067 USD,5.5,1d,Executed,JPY,
+TXN-024,26/01/2024,Goldman Sarah,CLASS: EQUITY,Region: EMEA,TotalEnergies,220,58.90 EUR,8.5,3d,Executed,EUR,Priority client
+TXN-025,29/01/2024,Michael Chen,Class: Fixed Income,Region: APAC,Australia Govt Bond,600,101.75 AUD,6,2w,Executed,AUD,
+TXN-026,29/01/2024,Emma Brandt ,class: equity,Region: EMEA,Volkswagen AG,130,112.30 EUR,7.5,5d,Executed,EUR,
+TXN-027,29/01/2024,Lucas Martin,Class: Equity,Region: AMERICAS,Tesla Inc.,95,"4,123.60 USD",13.5,3d,Executed,USD,
+TXN-028,30/01/2024, Priya Sharma,Class: FX,Region: APAC,INR/USD,500000,0.0120 USD,4.5,1d,Executed,INR,
+TXN-029,30/01/2024,Anna Novak,CLASS: FIXED INCOME,Region: EMEA,Swiss Govt Bond,400,102.10 CHF,5.5,2w,Executed,CHF,
+TXN-030,30/01/2024,Carlos Rivera,Class: Equity,Region: AMERICAS,Alphabet Inc.,45,"5,678.90 USD",14,3d,Executed,USD,
