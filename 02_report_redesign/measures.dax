@@ -1,0 +1,23 @@
+// Measures for the report redesign (table: _Measures)
+// Source model: InternetSales_USD (fact), DateTime, Products, SalesTerritory, Currency
+
+// Total internet sales in USD
+Umsatz =
+SUM ( InternetSales_USD[SalesAmount_USD] )
+
+// Number of distinct orders (one order can have several lines)
+Bestellungen =
+DISTINCTCOUNT ( InternetSales_USD[SalesOrderNumber] )
+
+// Average order value. DIVIDE returns blank instead of an error when there are no orders
+Ø Bestellwert =
+DIVIDE ( [Umsatz], [Bestellungen] )
+
+// Share of total sales across all countries.
+// ALL ( SalesTerritory ) removes the country filter for the denominator only.
+Anteil am Gesamt =
+DIVIDE ( [Umsatz], CALCULATE ( [Umsatz], ALL ( SalesTerritory ) ) )
+
+// Calculated column in DateTime: first day of each month, used as the line chart axis
+Monat =
+DATE ( YEAR ( DateTime[DateKey] ), MONTH ( DateTime[DateKey] ), 1 )
