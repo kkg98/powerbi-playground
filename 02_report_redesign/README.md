@@ -8,7 +8,7 @@ Before building anything, the source data was checked. That check found two prob
 
 **Data:** Microsoft AdventureWorks sample (fictional bike retailer), internet sales, July 2001 to June 2004, amounts in USD.
 **Model:** star schema with one fact table and four dimensions, built and loaded from Excel via Power Query.
-**Files:** `MediaAffairs_Demo.pbix` (report), `measures.dax`, `InternetSales_USD.pq`, `clean_theme.json`
+**Files:** `report_redesign.pbix` (report), `measures.dax`, `InternetSales_USD.pq`, `clean_theme.json`
 
 ---
 
